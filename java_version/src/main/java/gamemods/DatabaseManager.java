@@ -16,7 +16,9 @@ public class DatabaseManager {
         } catch (Exception e) {
             throw new SQLException("Не удалось создать каталог database.", e);
         }
-        Connection connection = DriverManager.getConnection(DB_URL);
+        Connection connection = DriverManager.getConnection(
+                System.getProperty("gamemods.db.url", DB_URL)
+        );
         try (Statement statement = connection.createStatement()) {
             statement.execute("PRAGMA foreign_keys = ON");
         }
